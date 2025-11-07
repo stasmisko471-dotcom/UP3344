@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завод безалкогольных напитков - Информационная система</title>
+    <style>
+        /* Общие стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Шапка сайта */
+        header {
+            background: linear-gradient(135deg, #1e5799, #207cca);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        /* Основной контент */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://via.placeholder.com/1920x600') no-repeat center center/cover;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #e74c3c;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-secondary {
+            background-color: #3498db;
+        }
+
+        .btn-secondary:hover {
+            background-color: #2980b9;
+        }
+
+        /* Секции контента */
+        section {
+            padding: 3rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #2c3e50;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-icon {
+            margin-right: 10px;
+            color: #3498db;
+        }
+
+        /* Формы */
+        .form-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .form-footer a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Панель администратора */
+        .admin-panel {
+            display: flex;
+            min-height: 600px;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #2c3e50;
+            color: white;
+            padding: 1.5rem 0;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar ul li a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            transition: background-color 0.3s;
+        }
+
+        .sidebar ul li a:hover, .sidebar ul li a.active {
+            background-color: #34495e;
+        }
+
+        .admin-content {
+            flex: 1;
+            padding: 1.5rem;
+            background-color: #f8f9fa;
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 1.8rem;
+            color: #3498db;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            color: #7f8c8d;
+        }
+
+        .data-table {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .actions button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-right: 0.5rem;
+            color: #3498db;
+        }
+
+        /* Подвал сайта */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .admin-panel {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+        }
+
+        /* Утилиты */
+        .hidden {
+            display: none;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-2 {
+            margin-top: 2rem;
+        }
+
+        .mb-2 {
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🥤</span>
+                    Завод напитков
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active" data-page="home">Главная</a></li>
+                        <li><a href="#" data-page="login">Вход</a></li>
+                        <li><a href="#" data-page="register">Регистрация</a></li>
+                        <li><a href="#" data-page="admin">Админ-панель</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Главная страница -->
+    <main id="home-page" class="page">
+        <!-- Герой-секция -->
+        <section class="hero">
+            <div class="container">
+                <h1>Информационная система завода безалкогольных напитков</h1>
+                <p>Эффективное управление производством, складом и поставками с помощью современной информационной системы</p>
+                <a href="#" class="btn" data-page="login">Войти в систему</a>
+            </div>
+        </section>
+
+        <!-- Секция с возможностями системы -->
+        <section>
+            <div class="container">
+                <h2 class="section-title">Возможности системы</h2>
+                <div class="features">
+                    <div class="feature-card">
+                        <h3><span class="feature-icon">📊</span> Управление производством</h3>
+                        <p>Контроль всех этапов производства напитков, от закупки сырья до выпуска готовой продукции.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3><span class="feature-icon">📦</span> Управление складом</h3>
+                        <p>Отслеживание остатков сырья и готовой продукции, управление складскими операциями.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3><span class="feature-icon">🚚</span> Логистика и поставки</h3>
+                        <p>Планирование и контроль поставок сырья, отгрузки готовой продукции клиентам.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3><span class="feature-icon">👥</span> Управление персоналом</h3>
+                        <p>Учет рабочего времени, планирование смен и распределение задач между сотрудниками.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3><span class="feature-icon">💰</span> Финансовый учет</h3>
+                        <p>Контроль расходов и доходов предприятия, формирование финансовой отчетности.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3><span class="feature-icon">📈</span> Аналитика и отчетность</h3>
+                        <p>Формирование аналитических отчетов для принятия управленческих решений.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция о бизнес-процессах -->
+        <section style="background-color: #f0f5ff;">
+            <div class="container">
+                <h2 class="section-title">Основные бизнес-процессы предприятия</h2>
+                <div class="features">
+                    <div class="feature-card">
+                        <h3>Закупка сырья</h3>
+                        <p>Процесс закупки необходимого сырья у поставщиков, контроль качества поступающих материалов.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Производство напитков</h3>
+                        <p>Процесс изготовления безалкогольных напитков согласно технологическим картам и рецептурам.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Контроль качества</h3>
+                        <p>Проверка качества готовой продукции на соответствие стандартам и требованиям.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Складской учет</h3>
+                        <p>Учет движения сырья и готовой продукции на складах предприятия.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Продажи и дистрибуция</h3>
+                        <p>Процесс реализации готовой продукции оптовым и розничным клиентам.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Обслуживание клиентов</h3>
+                        <p>Работа с клиентами, обработка заказов и решение возникающих вопросов.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Страница входа -->
+    <div id="login-page" class="page hidden">
+        <section>
+            <div class="container">
+                <div class="form-container">
+                    <h2 class="text-center">Вход в систему</h2>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Пароль</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-secondary" style="width: 100%;">Войти</button>
+                    </form>
+                    <div class="form-footer">
+                        <p>Нет аккаунта? <a href="#" data-page="register">Зарегистрироваться</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Страница регистрации -->
+    <div id="register-page" class="page hidden">
+        <section>
+            <div class="container">
+                <div class="form-container">
+                    <h2 class="text-center">Регистрация в системе</h2>
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label for="reg-name">ФИО</label>
+                            <input type="text" id="reg-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-email">Email</label>
+                            <input type="email" id="reg-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-password">Пароль</label>
+                            <input type="password" id="reg-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-confirm-password">Подтверждение пароля</label>
+                            <input type="password" id="reg-confirm-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-department">Отдел</label>
+                            <select id="reg-department" required>
+                                <option value="">Выберите отдел</option>
+                                <option value="production">Производство</option>
+                                <option value="warehouse">Склад</option>
+                                <option value="logistics">Логистика</option>
+                                <option value="quality">Контроль качества</option>
+                                <option value="sales">Продажи</option>
+                                <option value="admin">Администрация</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-secondary" style="width: 100%;">Зарегистрироваться</button>
+                    </form>
+                    <div class="form-footer">
+                        <p>Уже есть аккаунт? <a href="#" data-page="login">Войти</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Панель администратора -->
+    <div id="admin-page" class="page hidden">
+        <section>
+            <div class="container">
+                <h2 class="section-title">Панель администратора</h2>
+                <div class="admin-panel">
+                    <div class="sidebar">
+                        <ul>
+                            <li><a href="#" class="active" data-tab="dashboard">Дашборд</a></li>
+                            <li><a href="#" data-tab="users">Пользователи</a></li>
+                            <li><a href="#" data-tab="production">Производство</a></li>
+                            <li><a href="#" data-tab="warehouse">Склад</a></li>
+                            <li><a href="#" data-tab="orders">Заказы</a></li>
+                            <li><a href="#" data-tab="reports">Отчеты</a></li>
+                            <li><a href="#" data-tab="settings">Настройки</a></li>
+                        </ul>
+                    </div>
+                    <div class="admin-content">
+                        <!-- Дашборд -->
+                        <div id="dashboard-tab" class="tab-content">
+                            <h3>Общая статистика</h3>
+                            <div class="stats-cards">
+                                <div class="stat-card">
+                                    <h3>1,254</h3>
+                                    <p>Произведено продукции (л)</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h3>24</h3>
+                                    <p>Активных заказов</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h3>87%</h3>
+                                    <p>Загрузка производства</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h3>12</h3>
+                                    <p>Новых сообщений</p>
+                                </div>
+                            </div>
+                            
+                            <h3>Последние действия</h3>
+                            <div class="data-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Дата</th>
+                                            <th>Действие</th>
+                                            <th>Пользователь</th>
+                                            <th>Детали</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>12.05.2023 14:30</td>
+                                            <td>Создан новый заказ</td>
+                                            <td>Иванов А.П.</td>
+                                            <td>Заказ №2456</td>
+                                        </tr>
+                                        <tr>
+                                            <td>12.05.2023 13:15</td>
+                                            <td>Изменен статус производства</td>
+                                            <td>Петров С.И.</td>
+                                            <td>Партия №78 завершена</td>
+                                        </tr>
+                                        <tr>
+                                            <td>12.05.2023 11:45</td>
+                                            <td>Поступление сырья</td>
+                                            <td>Сидоров В.К.</td>
+                                            <td>Сахар - 500 кг</td>
+                                        </tr>
+                                        <tr>
+                                            <td>12.05.2023 10:20</td>
+                                            <td>Отгрузка продукции</td>
+                                            <td>Козлов Д.М.</td>
+                                            <td>Заказ №2451 отгружен</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- Управление пользователями -->
+                        <div id="users-tab" class="tab-content hidden">
+                            <h3>Управление пользователями</h3>
+                            <div class="data-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>ФИО</th>
+                                            <th>Email</th>
+                                            <th>Отдел</th>
+                                            <th>Роль</th>
+                                            <th>Действия</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>001</td>
+                                            <td>Иванов Алексей Петрович</td>
+                                            <td>ivanov@drinkfactory.ru</td>
+                                            <td>Продажи</td>
+                                            <td>Менеджер</td>
+                                            <td class="actions">
+                                                <button title="Редактировать">✏️</button>
+                                                <button title="Удалить">🗑️</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>002</td>
+                                            <td>Петров Сергей Иванович</td>
+                                            <td>petrov@drinkfactory.ru</td>
+                                            <td>Производство</td>
+                                            <td>Технолог</td>
+                                            <td class="actions">
+                                                <button title="Редактировать">✏️</button>
+                                                <button title="Удалить">🗑️</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>003</td>
+                                            <td>Сидорова Виктория Константиновна</td>
+                                            <td>sidorova@drinkfactory.ru</td>
+                                            <td>Склад</td>
+                                            <td>Кладовщик</td>
+                                            <td class="actions">
+                                                <button title="Редактировать">✏️</button>
+                                                <button title="Удалить">🗑️</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="mt-2">
+                                <button class="btn">Добавить пользователя</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Остальные вкладки скрыты по умолчанию -->
+                        <div id="production-tab" class="tab-content hidden">
+                            <h3>Управление производством</h3>
+                            <p>Здесь будет интерфейс для управления производственными процессами.</p>
+                        </div>
+                        
+                        <div id="warehouse-tab" class="tab-content hidden">
+                            <h3>Управление складом</h3>
+                            <p>Здесь будет интерфейс для управления складскими операциями.</p>
+                        </div>
+                        
+                        <div id="orders-tab" class="tab-content hidden">
+                            <h3>Управление заказами</h3>
+                            <p>Здесь будет интерфейс для управления заказами клиентов.</p>
+                        </div>
+                        
+                        <div id="reports-tab" class="tab-content hidden">
+                            <h3>Отчеты</h3>
+                            <p>Здесь будут доступны различные отчеты по деятельности предприятия.</p>
+                        </div>
+                        
+                        <div id="settings-tab" class="tab-content hidden">
+                            <h3>Настройки системы</h3>
+                            <p>Здесь будут настройки информационной системы.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Подвал сайта -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Завод безалкогольных напитков. Информационная система управления предприятием.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Навигация между страницами
+        document.querySelectorAll('nav a, .form-footer a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const pageId = this.getAttribute('data-page');
+                showPage(pageId);
+                
+                // Обновляем активную ссылку в навигации
+                document.querySelectorAll('nav a').forEach(navLink => {
+                    navLink.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+
+        // Навигация между вкладками в админ-панели
+        document.querySelectorAll('.sidebar a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const tabId = this.getAttribute('data-tab');
+                showTab(tabId);
+                
+                // Обновляем активную ссылку в сайдбаре
+                document.querySelectorAll('.sidebar a').forEach(sidebarLink => {
+                    sidebarLink.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+
+        // Функция показа страницы
+        function showPage(pageId) {
+            // Скрываем все страницы
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.add('hidden');
+            });
+            
+            // Показываем выбранную страницу
+            document.getElementById(`${pageId}-page`).classList.remove('hidden');
+        }
+
+        // Функция показа вкладки
+        function showTab(tabId) {
+            // Скрываем все вкладки
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Показываем выбранную вкладку
+            document.getElementById(`${tabId}-tab`).classList.remove('hidden');
+        }
+
+        // Обработка формы входа
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Функция входа будет реализована в backend части системы');
+            // Здесь будет код для отправки данных на сервер
+        });
+
+        // Обработка формы регистрации
+        document.getElementById('register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Функция регистрации будет реализована в backend части системы');
+            // Здесь будет код для отправки данных на сервер
+        });
+
+        // Показываем главную страницу при загрузке
+        showPage('home');
+    </script>
+</body>
+</html>
